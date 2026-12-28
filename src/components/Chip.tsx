@@ -1,16 +1,27 @@
-/** Notion-style tag. `tint` is any CSS colour; the fill is a faint wash of it. */
-export default function Chip({ children, tint }: { children: string; tint?: string }) {
+import { motion } from "motion/react";
+
+interface Props {
+  children: string;
+  /** Any CSS colour; the fill is a faint wash of it. */
+  tint?: string;
+  /** When set, the chip fades in on scroll after this many seconds. */
+  delay?: number;
+}
+
+/** Notion-style tag. */
+export default function Chip({ children, tint, delay }: Props) {
   return (
-    <span
-      className="inline-block rounded px-1.5 py-0.5 text-[12.5px] leading-snug text-ink"
-      style={{
-        background: tint
-          ? `color-mix(in srgb, ${tint} 16%, transparent)`
-          : "var(--hover)",
-      }}
+    <motion.span
+      initial={delay === undefined ? false : { opacity: 0, scale: 0.92 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.3, delay: delay ?? 0, ease: "easeOut" }}
+      whileHover={{ y: -1 }}
+      className="inline-block cursor-default rounded px-1.5 py-0.5 text-[12.5px] leading-snug text-ink"
+      style={{ background: tint ? `color-mix(in srgb, ${tint} 16%, transparent)` : "var(--hover)" }}
     >
       {children}
-    </span>
+    </motion.span>
   );
 }
 

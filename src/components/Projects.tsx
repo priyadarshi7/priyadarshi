@@ -1,4 +1,6 @@
 import { projects } from "../data";
+import { motion } from "motion/react";
+import { fadeUp } from "../lib/motion";
 import Chip from "./Chip";
 import Links from "./Links";
 import Section from "./Section";
@@ -8,9 +10,9 @@ export default function Projects() {
     <Section id="projects" title="Projects">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {projects.map((p, i) => (
-          <article
+          <motion.article {...fadeUp(i % 2)}
             key={p.title}
-            className="group flex h-full flex-col rounded-2xl border border-line bg-callout/50 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+            className="group flex h-full flex-col rounded-2xl border border-line bg-callout/50 p-2 transition-[box-shadow,border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
           >
             <div className="relative overflow-hidden rounded-xl border border-line bg-bg">
               {p.image ? (
@@ -50,7 +52,7 @@ export default function Projects() {
               )}
               <Links links={p.links} className="mt-auto pt-1" />
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </Section>

@@ -51,6 +51,14 @@ export default function Nav() {
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0 xl:ml-auto">
           <button
+            onClick={() => window.dispatchEvent(new Event("open-palette"))}
+            aria-label="Open command palette"
+            className="mr-1 hidden items-center gap-2 rounded-md border border-line px-2 py-1 text-[12px] text-muted transition-colors hover:bg-hover hover:text-ink sm:flex"
+          >
+            Search
+            <kbd className="rounded bg-hover px-1 font-sans text-[11px]">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</kbd>
+          </button>
+          <button
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             className="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-hover hover:text-ink"

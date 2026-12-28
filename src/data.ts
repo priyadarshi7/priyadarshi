@@ -12,6 +12,8 @@ export const profile = {
   title: "",
   /** Optional photo, e.g. "/avatar.jpg" (file goes in public/). Initials are shown when empty. */
   avatar: "",
+  /** Optional animated banner, e.g. "/cover.gif", "/cover.webp" or "/cover.mp4" (put it in public/). Falls back to the cloud cover if empty or missing. */
+  cover: "/cover.mp4",
   status:
     "B.Tech CSE, IIIT Naya Raipur · Open to internships and full-time roles",
   intro:

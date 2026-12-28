@@ -9,9 +9,9 @@ interface Props {
 
 export default function Section({ id, title, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="mx-auto mt-14 max-w-[720px] px-5">
+    <section id={id} aria-labelledby={`${id}-h`} className="mx-auto mt-16 max-w-[720px] px-5">
       <BlurFade>
-        <h2 id={`${id}-h`} className="group mb-4 text-[1.65rem] font-semibold tracking-tight">
+        <h2 id={`${id}-h`} className="group mb-5 text-[1.65rem] font-semibold tracking-tight">
           {title}
           <a
             href={`#${id}`}
