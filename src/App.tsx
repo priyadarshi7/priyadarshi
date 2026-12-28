@@ -1,4 +1,5 @@
 import Nav from "./components/Nav";
+import SideIndex from "./components/SideIndex";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
@@ -9,6 +10,7 @@ export default function App() {
   return (
     <>
       <Nav />
+      <SideIndex />
       <main>
         <Hero />
         <Projects />

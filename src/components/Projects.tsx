@@ -1,4 +1,5 @@
 import { projects } from "../data";
+import Chip from "./Chip";
 import Links from "./Links";
 import Section from "./Section";
 
@@ -6,24 +7,49 @@ export default function Projects() {
   return (
     <Section id="projects" title="Projects">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {projects.map((p) => (
-          <article key={p.title} className="flex flex-col border border-line p-5">
-            {p.image && (
-              <img
-                src={p.image}
-                alt={`${p.title} screenshot`}
-                loading="lazy"
-                onError={(e) => (e.currentTarget.style.display = "none")}
-                className="-mx-5 -mt-5 mb-4 aspect-[16/10] w-[calc(100%+2.5rem)] max-w-none border-b border-line object-cover object-top"
-              />
-            )}
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-semibold">{p.title}</h3>
-              {p.year && <span className="text-sm text-muted">{p.year}</span>}
+        {projects.map((p, i) => (
+          <article
+            key={p.title}
+            className="group flex h-full flex-col rounded-2xl border border-line bg-callout/50 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+          >
+            <div className="relative overflow-hidden rounded-xl border border-line bg-bg">
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={`${p.title} screenshot`}
+                  loading="lazy"
+                  onError={(e) => (e.currentTarget.style.display = "none")}
+                  className="block aspect-[16/10] w-full object-cover object-top"
+                />
+              ) : (
+                <div className="aspect-[16/10] w-full" />
+              )}
+              <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-md bg-black/60 px-2 py-0.5 font-serif text-sm font-semibold text-white backdrop-blur">
+                {String(i + 1).padStart(2, "0")}
+              </span>
             </div>
-            <p className="mt-2 flex-1 text-[15px] text-muted">{p.description}</p>
-            {p.tags.length > 0 && <p className="mt-3 text-sm text-muted">{p.tags.join(", ")}</p>}
-            <Links links={p.links} className="mt-3 text-sm" />
+
+            <div className="flex flex-1 flex-col gap-3 p-3 pt-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-serif text-xl font-semibold tracking-tight">
+                  {p.title}
+                </h3>
+                {p.year && (
+                  <span className="text-[13px] text-muted">{p.year}</span>
+                )}
+              </div>
+              <p className="text-[14.5px] leading-relaxed text-ink/75">
+                {p.description}
+              </p>
+              {p.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tags.map((t) => (
+                    <Chip key={t}>{t}</Chip>
+                  ))}
+                </div>
+              )}
+              <Links links={p.links} className="mt-auto pt-1" />
+            </div>
           </article>
         ))}
       </div>

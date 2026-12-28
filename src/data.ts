@@ -10,14 +10,16 @@ export interface Link {
 export const profile = {
   name: "Priyadarshi Satyakam",
   title: "",
+  /** Optional photo, e.g. "/avatar.jpg" (file goes in public/). Initials are shown when empty. */
+  avatar: "",
   status:
     "B.Tech CSE, IIIT Naya Raipur · Open to internships and full-time roles",
   intro:
     "I am a computer science undergraduate building applied AI systems and dependable backends.",
   highlights:
-    "6 hackathon wins · Internal AI tools serving clients · Production Systems ",
+    "6 hackathon wins · AI tools with real users · Production Systems ",
   email: "priyadarshisatyakam77@gmail.com",
-  resume: "https://drive.google.com/file/d/1HX6YT75kmrWVH4d1doZNDAbQMfhepQHP/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/12_QnVSa9osE6TdwRaL8F8sedE4ntNl1U/view?usp=sharing",
   links: [
     { label: "GitHub", url: "https://github.com/priyadarshi7" },
     {
