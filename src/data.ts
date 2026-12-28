@@ -139,12 +139,12 @@ export const experience: Job[] = [
     company: "Build91",
     location: "Raipur, India",
     achievements: [
-      "Built a production multimodal AI pipeline for automated interior rendering, serving active clients.",
-      "Cut rendering turnaround from 5–7 hours to 15–20 minutes (~95%) by optimizing inference and parallelizing execution.",
-      "Developed an AI Floor Plan Analyzer with multimodal LLMs; on a 30+ plan benchmark it reached 90%+ room recall and 99.5%+ room precision.",
-      "Lowered generative AI inference cost by 3× through token usage optimization and selective context extraction.",
+      "Engineered a constraint-aware multimodal generative AI image editing pipeline integrating 4+ models (Grounding DINO, SAM2, Stable Diffusion, LLMs) for automated interior rendering, serving active clients.",
+      "Cut rendering time from 5–7 hours to 15–20 minutes (~95%) through parallelized inference, workflow optimization and streamlined pre-/post-processing.",
+      "Built an AI Floor Plan Analyzer with multimodal LLMs that extracts room layouts and dimensions as schema-validated JSON, with IoU-based precision/recall evaluation against annotated ground truth.",
+      "Reduced generative AI inference cost 3× via selective context extraction and token optimization (Rs. 40–50 per render), validating geometric consistency and minimizing hallucinations across 800+ test runs.",
     ],
-    tech: ["LLMs", "Segmentation", "Diffusion models", "Computer vision"],
+    tech: ["Grounding DINO", "SAM2", "Stable Diffusion", "LLMs", "Computer vision"],
   },
 ];
 
