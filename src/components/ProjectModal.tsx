@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import type { Project } from "../data";
 import Chip from "./Chip";
@@ -32,7 +33,9 @@ export default function ProjectModal({ project: p, index, total, onClose, onStep
     };
   }, [onClose, onStep]);
 
-  return (
+  // Portal to <body>: an ancestor with a CSS filter/transform would otherwise become the
+  // containing block for "fixed" and push the panel off-screen.
+  return createPortal(
     <div
       className="fixed inset-0 z-[55] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={onClose}
@@ -46,7 +49,7 @@ export default function ProjectModal({ project: p, index, total, onClose, onStep
         aria-modal="true"
         aria-label={`${p.title} details`}
         onMouseDown={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl"
+        className="relative flex max-h-[92dvh] w-full max-w-[860px] flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-[13px] text-muted">
           <span className="font-mono tracking-wider">
@@ -70,7 +73,7 @@ export default function ProjectModal({ project: p, index, total, onClose, onStep
           </div>
         </div>
 
-        <div className="overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {p.image && (
             <div className="border-b border-line bg-callout">
               <img src={p.image} alt={`${p.title} screenshot`} className="block h-auto w-full" />
@@ -93,6 +96,7 @@ export default function ProjectModal({ project: p, index, total, onClose, onStep
           </div>
         </div>
       </motion.div>
-    </div>
+    </div>,
+    document.body,
   );
 }

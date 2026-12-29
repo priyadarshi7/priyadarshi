@@ -13,7 +13,7 @@ export default function Hero() {
 
   return (
     <section id="home">
-      <div className="cover-wrap relative h-40 w-full overflow-hidden sm:h-52">
+      <div className="cover-wrap relative h-32 w-full overflow-hidden sm:h-52">
         {customCover ? (
           /\.(mp4|webm)$/i.test(profile.cover) ? (
             <video
@@ -65,14 +65,14 @@ export default function Hero() {
         <TextGenerate words={profile.intro} className="mt-7 max-w-[32em] text-[17px] leading-[1.7] text-ink/90 sm:text-[18px]" />
 
         {profile.currently.items.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
             <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               <span className="h-px w-4 bg-muted/60" />
               {profile.currently.label}
             </span>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
               {profile.currently.items.map((t) => (
-                <li key={t} className="rounded-full border border-line px-3 py-1 text-[13px] transition-colors hover:bg-hover">
+                <li key={t} className="rounded-full border border-line px-3 py-1 text-center text-[13px] transition-colors hover:bg-hover sm:text-left">
                   {t}
                 </li>
               ))}
@@ -81,7 +81,7 @@ export default function Hero() {
         )}
 
         <Links
-          className="mt-5"
+          className="mt-6 grid grid-cols-2 sm:flex sm:flex-wrap"
           primary
           links={[
             { label: "Resume", url: profile.resume },

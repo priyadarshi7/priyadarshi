@@ -24,7 +24,7 @@ export default function Experience() {
               <ChevronIcon className="mt-2 shrink-0 text-muted transition-transform group-open:rotate-90" />
             </summary>
 
-            <div className="pb-2 pl-[3.75rem] pr-2 pt-1">
+            <div className="pb-2 pl-2 pr-2 pt-1 sm:pl-[3.75rem]">
               <p className="mb-2 text-[13px] text-muted sm:hidden">
                 {j.duration} · {j.location}
               </p>

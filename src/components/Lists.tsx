@@ -105,7 +105,7 @@ export function Contact() {
           />
           <button
             onClick={() => navigator.clipboard?.writeText(profile.email).then(() => toast("Email copied"), () => toast(profile.email))}
-            className="rounded-md px-2 py-1 text-[13px] text-muted transition-colors hover:bg-hover hover:text-ink"
+            className="-ml-1 rounded-md px-2 py-1 text-[13px] text-muted transition-colors hover:bg-hover hover:text-ink sm:ml-0"
           >
             Copy email
           </button>
