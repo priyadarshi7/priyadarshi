@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { profile } from "../data";
-import { BulbIcon } from "./Icons";
+import Clock from "./Clock";
 import Links from "./Links";
 import TextGenerate from "./aceternity/TextGenerate";
 
@@ -32,6 +32,7 @@ export default function Hero() {
         ) : (
           <img src="/cover.svg" alt="" aria-hidden="true" className="cover cover-drift size-full object-cover" />
         )}
+        <Clock className="absolute bottom-3 right-4 z-10 sm:bottom-4 sm:right-6" />
       </div>
 
       <div className="mx-auto max-w-[720px] px-5">
@@ -58,16 +59,26 @@ export default function Hero() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
             <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
           </span>
-          Open to work
+          Open to internships and full-time roles
         </span>
 
-        <div className="mt-5 flex gap-3 rounded-md bg-callout p-4">
-          <BulbIcon width={18} height={18} className="mt-1 shrink-0 text-muted" />
-          <div>
-            <TextGenerate words={profile.intro} className="text-[17px]" />
-            {profile.highlights.trim() && <p className="mt-1.5 text-[15px] text-muted">{profile.highlights.trim()}</p>}
+        <TextGenerate words={profile.intro} className="mt-7 max-w-[32em] text-[17px] leading-[1.7] text-ink/90 sm:text-[18px]" />
+
+        {profile.currently.items.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              <span className="h-px w-4 bg-muted/60" />
+              {profile.currently.label}
+            </span>
+            <ul className="flex flex-wrap gap-1.5">
+              {profile.currently.items.map((t) => (
+                <li key={t} className="rounded-full border border-line px-3 py-1 text-[13px] transition-colors hover:bg-hover">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        )}
 
         <Links
           className="mt-5"

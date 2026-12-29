@@ -12,12 +12,17 @@ export const profile = {
   title: "",
   /** Optional photo, e.g. "/avatar.jpg" (file goes in public/). Initials are shown when empty. */
   avatar: "",
+  /** "Currently" row under the intro. Leave items empty to hide it. */
+  currently: {
+    label: "Currently",
+    items: ["Probability", "CP problems", "System design", "AI systems"],
+  },
   /** Optional animated banner, e.g. "/cover.gif", "/cover.webp" or "/cover.mp4" (put it in public/). Falls back to the cloud cover if empty or missing. */
   cover: "/cover.mp4",
   status:
-    "B.Tech CSE, IIIT Naya Raipur · Open to internships and full-time roles",
+    "B.Tech CSE, IIIT Naya Raipur",
   intro:
-    "I am a computer science undergraduate building applied AI systems and dependable backends.",
+    "Building applied AI systems and dependable backends.",
   highlights:
     "6 hackathon wins · AI tools with real users · Production Systems ",
   email: "priyadarshisatyakam77@gmail.com",
