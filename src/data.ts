@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "CargoOne",
     description:
       "An offline-first app that reads photos of signed delivery receipts with AI, checks where each one was taken with GPS, and turns verified deliveries into Tally invoices. It scored 96.4% on a 28-photo benchmark with zero unsafe auto-verifications.",
-    tags: ["Typescript","FastAPI", "PWA", "Meta API", "OCR", "AI"],
+    tags: ["Typescript", "FastAPI", "PWA", "Meta API", "OCR", "AI"],
     links: [
       { label: "GitHub", url: "https://github.com/priyadarshi7/CargoOne" },
       { label: "Live demo", url: "" },
@@ -74,6 +74,27 @@ export const projects: Project[] = [
       },
     ],
     image: "/projects/cargoone.png",
+  },
+  {
+    title: "EventX",
+    description:
+      "A BookMyShow-style ticket platform built to survive real sale-day traffic. Buyers pick exact seats and hold them while they pay; Postgres row locks stop double-selling (tested with 500 buyers on one seat), a transactional outbox with Debezium and Kafka keeps events from being lost, and a payment saga decides confirm or refund. A Redis waiting room cut booking's busiest second from 502 to 52 requests under a 600-buyer rush.",
+    tags: [
+      "Go",
+      "Microservices",
+      "PostgreSQL",
+      "Kafka",
+      "Redis",
+      "gRPC",
+      "Next.js",
+      "Docker",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/priyadarshi7/EventX" },
+      { label: "Live demo", url: "" },
+      { label: "Video demo", url: "" },
+    ],
+    image: "/projects/eventx.jpg",
   },
   {
     title: "AuctionX",
@@ -102,18 +123,28 @@ export const projects: Project[] = [
     ],
     image: "/projects/render.png",
   },
-{
-  title: "Orbit",
-  description:
-    "An agentic web-search chat system. A router model picks a fast loop or a deep path. The deep path plans sub-questions, runs parallel researcher agents on live web search, writes one cited report and has a verifier agent check every claim against its source before it ships. Each turn is a durable run that checkpoints after every step, so a crash resumes mid-research instead of restarting.",
-  tags: ["Agentic AI", "Multi-agent", "RAG", "Tool use", "TypeScript", "Vercel AI SDK", "Gemini", "React", "SQLite"],
-  links: [
-    { label: "GitHub", url: "https://github.com/priyadarshi7/Orbit" },
-    { label: "Live demo", url: "" },
-    { label: "Video demo", url: "" },
-  ],
-  image:"/projects/orbit.png"
-},
+  {
+    title: "Orbit",
+    description:
+      "An agentic web-search chat system. A router model picks a fast loop or a deep path. The deep path plans sub-questions, runs parallel researcher agents on live web search, writes one cited report and has a verifier agent check every claim against its source before it ships. Each turn is a durable run that checkpoints after every step, so a crash resumes mid-research instead of restarting.",
+    tags: [
+      "Agentic AI",
+      "Multi-agent",
+      "RAG",
+      "Tool use",
+      "TypeScript",
+      "Vercel AI SDK",
+      "Gemini",
+      "React",
+      "SQLite",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/priyadarshi7/Orbit" },
+      { label: "Live demo", url: "" },
+      { label: "Video demo", url: "" },
+    ],
+    image: "/projects/orbit.png",
+  },
 
   // {
   //   title: "JurisMindAI",
